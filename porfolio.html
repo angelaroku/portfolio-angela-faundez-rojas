@@ -5,186 +5,65 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Proyectos Principales</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/portfolio_style.css" />
     <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Orbitron', sans-serif;
-            color: #cdd3cd;
+        .proyecto .detallesExtra {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            margin-top: 0;
+            transition: max-height 0.4s ease, opacity 0.3s ease, margin-top 0.3s ease;
+        }
+
+        .proyecto .detallesExtra.activo {
+            max-height: 500px;
+            opacity: 1;
+            margin-top: 15px;
+        }
+
+        .proyecto .detallesExtra hr {
+            border: 0;
+            border-top: 1px solid rgba(0, 0, 0, 0.15);
+            margin-bottom: 12px;
+        }
+
+        .proyecto .enlacesProyecto {
+            margin-top: 12px;
             display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            text-shadow: 0 0 5px #505050;
-
-            background:
-                repeating-linear-gradient(0deg,
-                    rgba(0, 255, 0, 0.05),
-                    rgba(0, 255, 0, 0.05) 2px,
-                    transparent 2px,
-                    transparent 4px),
-                #150015;
-            background-attachment: fixed;
-            padding-top: 60px;
-
-        }
-
-        .barraNavegacion {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background-color: rgba(17, 17, 17, 0.95);
-            border-bottom: 2px solid #072c00;
-            padding: 12px 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            box-sizing: border-box;
-        }
-
-        .barraNavegacion nav {
-            display: flex;
-            gap: 20px;
-        }
-
-        .barraNavegacion a {
-            color: #5ae3bc;
-            text-decoration: none;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: color 0.3s;
-        }
-
-        .barraNavegacion a:hover {
-            color: #82d2be;
-            text-shadow: 0 0 5px #5ae3bc;
-        }
-
-
-
-
-        .contenedorPrincipal {
-            background: #111;
-            border: 4px solid #072c00;
-            padding: 30px;
-            max-width: 800px;
-            width: 90%;
-            box-sizing: border-box;
-        }
-
-        header h1 {
-            font-size: 1.4rem;
-            text-align: center;
-            color: #cdd3cd;
-        }
-
-        .titulo{
-            text-align: center;
-        }
-
-        .subtitulo {
-            text-align: center;
-            font-size: 0.8rem;
-            color: #82d2be;
-            margin-bottom: 30px;
-        }
-
-        .menu {
-            display: flex;
-            justify-content: space-around;
-            margin-bottom: 30px;
             flex-wrap: wrap;
+            gap: 15px;
         }
 
-        .menu a {
-            background-color: #111;
-            border: 2px solid #82d2be;
-            padding: 10px 15px;
-            color: #5ae3bc;
-            text-decoration: none;
-            transition: all 0.3s;
-            margin: 5px;
-        }
-
-        .menu a:hover {
-            background-color: #82d2be;
-            color: #111;
-            text-shadow: none;
-        }
-
-        .buttonDetalles {
-            background-color: #111;
-            border: 2px solid #82d2be;
-            font-family: 'Orbitron', sans-serif;
-            padding: 10px 15px;
-            color: #5ae3bc;
-            text-decoration: none;
-            transition: all 0.3s;
-            margin: 5px;
-        }
-
-        .buttonDetalles:hover {
-            background-color: #82d2be;
-            color: #111;
-            text-shadow: none;
-        }
-
-        .proyecto {
-            background-color: #1a1a1a;
-            padding: 20px;
-            margin-bottom: 25px;
-            border: 2px dashed #82d2be;
-        }
-
-        .proyecto h2 {
-            color: #c50091;
-            font-size: 1rem;
-            margin-bottom: 10px;
-        }
-
-        footer {
-            text-align: center;
-            font-size: 0.6rem;
-            margin-top: 40px;
-            color: #888;
-        }
-
-        a.enlaceFinal {
+        .proyecto .enlacesProyecto a,
+        .proyecto .enlacesProyecto a:link,
+        .proyecto .enlacesProyecto a:visited {
             color: #82d2be;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 6px 12px;
+            border: 1px solid  #5d9687;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: background-color 0.2s, color 0.2s;
         }
 
-        strong.tipoP {
-            color: #8d8d8d;
-        }
-
-        @media (max-width: 600px) {
-            .menu {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .menu a {
-                margin: 10px 0;
-            }
-
-            .contenedorPrincipal {
-                padding: 20px;
-            }
+        .proyecto .enlacesProyecto a:hover,
+        .proyecto .enlacesProyecto a:focus-visible {
+            background-color: #000000;
+            color: #fff;
         }
     </style>
 </head>
 
 <body>
-
     <main class="contenedorPrincipal">
         <header class="barraNavegacion">
             <nav>
+                <a href="contacto.html">Contacto</a>
                 <a href="index.html">Inicio</a>
                 <a href="porfolio.html">Proyectos</a>
-                <a href="contacto.html">Contacto</a>
             </nav>
         </header>
 
@@ -192,22 +71,52 @@
             <h1 class="titulo">PROYECTOS PRINCIPALES</h1>
             <p class="subtitulo">Ángela Faundez - Programadora & Artista Digital</p>
         </section>
-        <!--
-        <nav class="menu">
-            <a href="">Todo</a>
-            <a href="">Software</a>
-            <a href="">Data</a>
-            <a href="">Web</a>
-        </nav>
-        -->
 
         <section class="proyecto" id="proyecto1">
             <h2>App Parking Zone Madrid</h2>
             <p><strong class="tipoP">Categoría:</strong> Software</p>
             <p><strong class="tipoP">Descripción:</strong> Una app para identificar zonas de aparcamiento en Madrid.</p>
             <p><strong class="tipoP">Tecnología usada:</strong> Kotlin, Android Studio</p>
-            <button class="buttonDetalles"> + Detalles</button>
+            <button class="buttonDetalles" aria-expanded="false"> + Detalles</button>
+
+            <div class="detallesExtra">
+                <hr>
+                <p><strong class="tipoP">Funcionalidades clave:</strong> </p>
+                <p><strong class="tipoP">Reto técnico:</strong> Integración con la API de mapas y gestión de datos de manera local.</p>
+                <p><strong class="tipoP">Imagenes:</strong></p>
+                <div class="enlacesProyecto">
+                    <a href="https://github.com/angelaroku/Collab-ParkZone" target="_blank" rel="noopener">Ver código en
+                        GitHub</a>
+                </div>
+
+            </div>
         </section>
+
+
+        <!--
+        
+<article class="proyecto" id="proyecto1">
+            <h2>App Parking Zone Madrid</h2>
+            <p><strong class="tipoP">Categoría:</strong> Software</p>
+            <p><strong class="tipoP">Descripción:</strong> Una app para identificar zonas de aparcamiento en Madrid.</p>
+            <p><strong class="tipoP">Tecnología usada:</strong> Kotlin, Android Studio</p>
+            
+            <button class="buttonDetalles" aria-expanded="false">+ Detalles</button>
+
+            -- Contenido extra oculto por defecto 
+
+            <div class="detallesExtra">
+                <hr>
+                <p><strong>Funcionalidades clave:</strong> Geolocalización en tiempo real, diferenciación de zonas SER (verde/azul) y cálculo de tarifas.</p>
+                <p><strong>Reto técnico:</strong> Integración con la API de mapas y optimización de batería en segundo plano.</p>
+                <div class="enlacesProyecto">
+                    <a href="https://github.com/tu-usuario/parking-madrid" target="_blank" rel="noopener">Ver código en GitHub</a>
+                </div>
+            </div>
+        </article>
+-->
+
+
 
         <section class="proyecto" id="proyecto2">
             <h2>Web portfolio artístico</h2>
@@ -230,6 +139,30 @@
             </p>
         </footer>
     </main>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const botonesDetalles = document.querySelectorAll(".buttonDetalles");
+
+            botonesDetalles.forEach((boton) => {
+                boton.addEventListener("click", () => {
+                    // Busca el contenedor .detallesExtra dentro de la misma tarjeta de proyecto
+                    const tarjetaProyecto = boton.closest(".proyecto");
+                    const panelDetalles = tarjetaProyecto.querySelector(".detallesExtra");
+
+                    // Alterna la clase 'activo'
+                    const estaAbierto = panelDetalles.classList.toggle("activo");
+
+                    // Actualiza el texto del botón y el estado de accesibilidad
+                    boton.setAttribute("aria-expanded", estaAbierto);
+                    boton.textContent = estaAbierto ? "- Menos detalles" : "+ Detalles";
+                });
+            });
+        });
+    </script>
+
+
 </body>
 
 </html>

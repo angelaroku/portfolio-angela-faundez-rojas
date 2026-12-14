@@ -1,0 +1,26 @@
+#contacto {
+    text-align: center;
+}
+
+.zonaContactame {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.zonaContactame div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.zonaContactame img {
+    width: 30px;
+    height: 30px;
+}
+
+img.logoImg {
+    border-radius: 15ch;
+}
